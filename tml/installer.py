@@ -90,9 +90,7 @@ def verify_integrity(browser):
         return True, f"Matches the install-time baseline (v{meta.get('version', '?')})."
     return False, (
         "The installed files no longer match the hash recorded right "
-        "after install. This does not necessarily mean anything is wrong "
-        "- some browsers write into their own install directory during "
-        "normal use - but if you didn't expect this, consider reinstalling."
+        "after install. 
     )
 
 
@@ -194,11 +192,12 @@ def _safe_extract(tar_path, dest_dir):
             if not (target == dest_dir or target.startswith(dest_dir + os.sep)):
                 raise InstallError(f"Refusing unsafe tar member: {m.name}")
             if m.issym() or m.islnk():
-                link_target = os.path.realpath(os.path.join(os.path.dirname(target), m.linkname))
+                link_base = dest_dir if m.islnk() else os.path.dirname(target)
+                link_target = os.path.realpath(os.path.join(link_base, m.linkname))
                 if not link_target.startswith(dest_dir + os.sep):
                     raise InstallError(f"Refusing unsafe tar link: {m.name} -> {m.linkname}")
         # safe to extract after checks
-        tf.extractall(dest_dir, members=members)
+        tf.extractall(dest_dir, members=members, filter="data")
 
 
 def _strip_single_top_dir(dest_dir):
