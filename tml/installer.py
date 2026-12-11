@@ -90,7 +90,7 @@ def verify_integrity(browser):
         return True, f"Matches the install-time baseline (v{meta.get('version', '?')})."
     return False, (
         "The installed files no longer match the hash recorded right "
-        "after install. 
+        "after install." 
     )
 
 
