@@ -1,6 +1,30 @@
 # Changelog
 
 ## Security
+## v1.1.1
+
+## What changed
+
+- Updated Python dependencies and package build requirements.
+- Added pinned, hashed dependencies for reproducible Flatpak builds.
+- Improved secure archive extraction and symbolic-link handling.
+- Restrict desktop entries to owner-only permissions.
+- Removed the legacy `install.sh` and `uninstall.sh` scripts.
+- Updated Flatpak source, README, and installation instructions.
+- Added Dependabot, Code of Conduct, contributing guidance, and license updates.
+- Improved development and security documentation.
+
+## Security
+
+- GPG verification remains isolated from the system keyring.
+- Failed verification deletes the downloaded archive.
+- Downloads use HTTPS only.
+- Tar extraction guards against traversal and malicious links.
+- Browser profiles and on-demand update behavior remain unchanged.
+
+**Full changelog:** https://github.com/OpenDuck-Research/Tml/compare/0.1.1...main
+
+
 ## v0.1.0
 
 - GPG signature verification
@@ -32,7 +56,3 @@
 - Conservative extraction limits: strict per-file size limits and symlink checks can reject unusually large or uncommon-but-legitimate archives; these limits are configurable.
 - No absolute guarantees: these mitigations substantially reduce common attack vectors but do not eliminate all risk. Follow standard operational security practices (verify sources, use up-to-date dependencies, test upgrades in a controlled environment).
 
-## Tml v.0.1.1 ##
-
-- Same thing Now adding flatpak builder Installation simply.
-- Updating Faltpak and some changes around it. and Next Version is coming
