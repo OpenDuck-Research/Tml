@@ -19,12 +19,15 @@ cd Tml/packaging/flatpak && flatpak-builder  --user  --install --install-deps-fr
   build-dir org.tml.Tml.yml
 ```
 
-
 ## Uninstall
 
 ```
 flatpak remove Tml
 ```
+
+## Get it from Release ##
+
+[![Download from GitHub Releases](https://img.shields.io/badge/Download-GitHub%20Releases-blue?logo=github)](https://github.com/OpenDuck-Research/Tml/releases/latest)
 
 
 
